@@ -1,0 +1,183 @@
+<style>
+    .section-{{ section.id }} {
+  max-width: 100%;
+  padding: 40px 0;
+}
+.section-{{ section.id }} {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.section-{{ section.id }} .heading {
+  font-size: {{ section.settings.heading_size }}px;
+  font-weight: {{ section.settings.heading_weight }};
+  color: {{ section.settings.heading_color }};
+  margin-bottom: 10px;
+}
+
+.section-{{ section.id }} .subtext {
+  font-size: {{ section.settings.text_size }}px;
+  color: {{ section.settings.text_color }};
+  margin-bottom: 25px;
+}
+
+.section-{{ section.id }} .image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.section-{{ section.id }} .page-width {
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+.section-{{ section.id }} .btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 28px;
+  background: {{ section.settings.button_bg }};
+  color: {{ section.settings.button_text_color }};
+  text-decoration: none;
+  font-size: 16px;
+  border-radius: 4px;
+}
+
+@media(max-width:768px){
+.section-{{ section.id }} .heading {
+  font-size:25px;
+}
+.section-{{ section.id }} .subtext {
+  font-size:14.4px;
+}
+}
+</style>
+
+<div class="section-{{ section.id }}">
+  
+  <div class="heading">
+    {{ section.settings.heading }}
+  </div>
+
+  <div class="subtext">
+    {{ section.settings.text }}
+  </div>
+
+  <div class="image">
+    {% if section.settings.image != blank %}
+      <img src="{{ section.settings.image | image_url }}" alt="banner">
+    {% endif %}
+  </div>
+
+  {% if section.settings.button_text != blank %}
+    <a href="{{ section.settings.button_link }}" class="btn">
+      {{ section.settings.button_text }}
+    </a>
+  {% endif %}
+
+</div>
+
+{% schema %}
+{
+  "name": "Custom Banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+     
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+    
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading Size",
+      "min": 16,
+      "max": 60,
+      "step": 1,
+      "default": 32
+    },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Heading Weight",
+      "options": [
+        { "value": "400", "label": "Normal" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+
+    {
+      "type": "range",
+      "id": "text_size",
+      "label": "Text Size",
+      "min": 12,
+      "max": 30,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#444444"
+    },
+
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Button Background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+  "type": "range",
+  "id": "image_height",
+  "label": "Image Height",
+  "min": 200,
+  "max": 700,
+  "step": 10,
+  "default": 400
+}
+  ],
+  "presets": [
+    {
+      "name": "Custom Banner"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,102 @@
+{% style %}
+.marquee-wrapper {
+  overflow: hidden;
+  background: #f7f8f7;
+  padding: 24px 0;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeMove linear infinite;
+}
+
+.marquee-content {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.marquee-item {
+  font-size: 14.4px;
+  color: #273024;
+  letter-spacing: 0.5px;
+  font-weight:300;
+}
+
+.marquee-dot {
+  margin: 0 10px;
+}
+
+/* CONTINUOUS SCROLL */
+@keyframes marqueeMove {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .marquee-item {
+    font-size: 12px;
+  }
+}
+{% endstyle %}
+
+<div class="marquee-wrapper">
+  <div class="marquee-track" style="animation-duration: {{ section.settings.speed }}s;">
+
+    <!-- DUPLICATE CONTENT FOR INFINITE LOOP -->
+    {% for i in (1..2) %}
+      <div class="marquee-content">
+        {% for block in section.blocks %}
+          <div class="marquee-item">
+            {{ block.settings.text }}
+          </div>
+          <div class="marquee-dot">•</div>
+        {% endfor %}
+      </div>
+    {% endfor %}
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Marquee",
+  "settings": [
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Speed (seconds)",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Text Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "94% see an improvement bio-markers"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marquee"
+    }
+  ]
+}
+{% endschema %}

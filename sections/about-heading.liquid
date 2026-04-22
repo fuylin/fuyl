@@ -1,0 +1,111 @@
+{% comment %}
+  ============================================================
+  Large Gradient Heading Section
+  File: sections/about-heading.liquid
+  ============================================================
+{% endcomment %}
+
+<style>
+  .about-heading-section {
+   padding: 60px 60px 60px 110px;
+    background: #ffffff;
+   max-width: 1300px;
+  }
+
+  .about__header {
+   font-size: 60px;
+   line-height: 80px;
+   font-weight:100;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    padding: 0;
+    max-width: 100%;
+    margin: 0 auto;
+    background: {{ section.settings.gradient }};
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    word-break: break-word;
+  }
+
+  @media (max-width: 1024px) {
+    .about__header { font-size: {{ section.settings.font_size | times: 0.75 | round }}px; }
+  }
+
+  @media (max-width: 768px) {
+    .about-heading-section { padding: {{ section.settings.padding_top | times: 0.6 | round }}px 20px {{ section.settings.padding_bottom | times: 0.6 | round }}px; }
+    .about__header { font-size: {{ section.settings.font_size | times: 0.5 | round }}px; line-height: 1.15; }
+  }
+
+  @media (max-width: 480px) {
+    .about__header { font-size: {{ section.settings.font_size | times: 0.38 | round }}px; }
+  }
+</style>
+
+<div class="about-heading-section">
+  {%- if section.settings.heading != blank -%}
+    <h1 class="about__header">{{ section.settings.heading }}</h1>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "About – Big Heading",
+  "tag": "section",
+  "class": "about-heading-wrapper",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading Text"
+    },
+    {
+      "type": "text",
+      "id": "gradient",
+      "label": "Text Gradient (CSS)",
+      "default": "linear-gradient(90deg, #f4a0b0 0%, #d8c8d8 40%, #a0c4d8 100%)"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "min": 40,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Font Size (Desktop)",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "About – Big Heading"
+    }
+  ]
+}
+{% endschema %}

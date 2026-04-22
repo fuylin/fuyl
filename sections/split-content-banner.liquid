@@ -1,0 +1,159 @@
+<style>
+.section-{{ section.id }} {
+  display: flex;
+  align-items: center;
+  min-height: 500px;
+}
+
+.section-{{ section.id }} .left {
+  width: 50%;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.section-{{ section.id }} .heading {
+  font-size: {{ section.settings.heading_size }}px;
+  font-weight: {{ section.settings.heading_weight }};
+  color: {{ section.settings.heading_color }};
+  margin-bottom: 15px;
+      line-height: 1.5;
+}
+
+.section-{{ section.id }} .text {
+  font-size:32px;
+  color: {{ section.settings.text_color }};
+}
+
+.section-{{ section.id }} .right {
+  width: 50%;
+}
+
+.section-{{ section.id }} .right img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Mobile */
+@media(max-width: 768px){
+    .section-{{ section.id }} .heading {
+  font-size:32px;
+    }
+    .section-{{ section.id }} .text {
+  font-size:16px;
+    }
+  .section-{{ section.id }} {
+    flex-direction: column;
+  }
+
+  .section-{{ section.id }} .left,
+  .section-{{ section.id }} .right {
+    width: 100%;
+  }
+
+  .section-{{ section.id }} .left {
+    padding: 30px 20px;
+    text-align: center;
+  }
+
+  .section-{{ section.id }} .right img {
+    height: auto;
+  }
+}
+</style>
+
+<div class="section-{{ section.id }}">
+
+  <!-- LEFT -->
+  <div class="left">
+    <div class="heading">
+      {{ section.settings.heading }}
+    </div>
+
+    <div class="text">
+      {{ section.settings.text }}
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right">
+    {% if section.settings.image != blank %}
+      <img src="{{ section.settings.image | image_url }}" alt="banner">
+    {% endif %}
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Split Content Banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Right Image"
+    },
+
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading Size",
+      "min": 18,
+      "max": 60,
+      "step": 1,
+      "default": 36
+    },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Heading Weight",
+      "options": [
+        { "value": "400", "label": "Normal" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+
+    {
+      "type": "range",
+      "id": "text_size",
+      "label": "Text Size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#444444"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Split Content Banner"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,115 @@
+{% assign section_id = section.id %}
+
+<style>
+.faq-wrapper-{{ section_id }} {
+  max-width: 800px;
+  margin: 40px auto;
+}
+
+.faq-item-{{ section_id }} {
+  border: 2px solid #000;
+  margin-bottom: 16px;
+  background: #eee;
+  cursor: pointer;
+  position: relative;
+}
+
+.faq-question-{{ section_id }} {
+  padding: 18px;
+  font-size: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.faq-icon-{{ section_id }} {
+  font-size: 22px;
+  transition: transform 0.3s ease;
+}
+
+.faq-answer-{{ section_id }} {
+  display: none;
+  padding: 18px;
+  background: #fff;
+  border-top: 1px solid #ccc;
+}
+
+.faq-item-{{ section_id }}.active .faq-answer-{{ section_id }} {
+  display: block;
+}
+
+.faq-item-{{ section_id }}.active .faq-icon-{{ section_id }} {
+  transform: rotate(45deg);
+}
+
+@media(max-width: 768px) {
+    .faq-wrapper-{{ section_id }} {
+  margin: 10px auto;
+}
+  #shopify-section-{{ section_id }} {
+    padding: 30px 20px;
+  }
+  .faq-question-{{ section_id }} {
+    padding: 5px;
+  }
+  .faq-answer-{{ section_id }} {
+    padding: 8px;
+  }
+}
+</style>
+
+<div class="faq-wrapper-{{ section_id }}">
+  {% for block in section.blocks %}
+    <div class="faq-item-{{ section_id }}">
+      <div class="faq-question-{{ section_id }}">
+        {{ block.settings.question }}
+        <span class="faq-icon-{{ section_id }}">+</span>
+      </div>
+      <div class="faq-answer-{{ section_id }}">
+        {{ block.settings.answer }}
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<script>
+(function() {
+  var sectionId = '{{ section_id }}';
+  document.querySelectorAll('.faq-item-' + sectionId).forEach(function(item) {
+    item.addEventListener('click', function() {
+      item.classList.toggle('active');
+    });
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "FAQ Accordion section",
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Your question here"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer",
+          "default": "Your answer here"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ Accordion section"
+    }
+  ]
+}
+{% endschema %}

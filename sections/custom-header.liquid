@@ -1,0 +1,1133 @@
+<style>
+/* ══════════════════════════════
+   ETERNAL-STYLE MINIMAL HEADER
+══════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+.rs-header {
+  background: #fff;
+  border-bottom: 1px solid #e8e8e8;
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  width: 100%;
+  transition: box-shadow 0.3s ease;
+}
+.rs-header.scrolled {
+  box-shadow: 0 1px 12px rgba(0,0,0,0.07);
+}
+
+body { padding-top: 0; }
+
+.rs-header__inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 16px 30px;
+  {% comment %} height: 64px; {% endcomment %}
+  max-width: 1440px;
+  margin: 0 auto;
+  gap: 20px;
+}
+
+/* ── LOGO ── */
+.rs-header__logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.rs-header__logo {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rs-header__logo-img {
+  height: 25px;
+  width: auto;
+  object-fit: contain;
+}
+.rs-header__logo-text {
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: #111;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.rs-header__logo-text sup {
+  font-size: 0.55em;
+  vertical-align: super;
+  letter-spacing: 0;
+}
+
+/* ── NAV ── */
+.rs-header__nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.rs-header__nav-link {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #555;
+  text-decoration: none;
+  padding: 6px 14px;
+  position: relative;
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+.rs-header__nav-link::after {
+  content: '';
+  display: block;
+  height: 1px;
+  background: #111;
+  position: absolute;
+  bottom: 2px;
+  left: 14px;
+  right: 14px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+.rs-header__nav-link:hover { color: #111; }
+.rs-header__nav-link:hover::after,
+.rs-header__nav-link.rs-active::after { transform: scaleX(1); }
+.rs-header__nav-link.rs-active { color: #111; }
+
+/* ── ICONS ── */
+.rs-header__icons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+.rs-header__icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  color: #333;
+  text-decoration: none;
+  transition: color 0.2s, opacity 0.2s;
+  border-radius: 4px;
+}
+.rs-header__icon-btn:hover { color: #000; }
+.rs-header__icon-btn svg { width: 24px; height: 24px; stroke-width: 1.5; }
+
+/* Cart with badge */
+.rs-header__cart-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  color: #333;
+  text-decoration: none;
+  transition: color 0.2s;
+  border-radius: 4px;
+  position: relative;
+}
+.rs-header__cart-btn:hover { color: #000; }
+.rs-header__cart-btn svg { width: 24px; height: 24px; stroke-width: 1.5; }
+.rs-header__cart-count {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  background: #111;
+  color: #fff;
+  font-size: 0.52rem;
+  font-weight: 700;
+  min-width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 2px;
+  line-height: 1;
+  pointer-events: none;
+}
+.rs-header__cart-count[data-count="0"] { display: none; }
+.rs-header__cart-count.rs-bump { animation: rs-cart-bump 0.3s ease; }
+@keyframes rs-cart-bump {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.4); }
+  100% { transform: scale(1); }
+}
+
+/* Account avatar */
+.rs-header__user-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #111;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+  cursor: pointer;
+  overflow: hidden;
+  text-decoration: none;
+  transition: opacity 0.2s;
+  flex-shrink: 0;
+}
+.rs-header__user-avatar:hover { opacity: 0.8; }
+.rs-header__user-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+/* Login/Avatar toggle */
+.rs-header__login-btn { display: flex !important; }
+.rs-header__avatar-btn { display: none !important; }
+.rs-header--logged-in .rs-header__login-btn { display: none !important; }
+.rs-header--logged-in .rs-header__avatar-btn { display: flex !important; }
+
+/* ── ACCOUNT DROPDOWN ── */
+.rs-account-wrap { position: relative; }
+.rs-account-wrap::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: transparent;
+}
+.rs-account-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  width: 220px;
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  z-index: 9999;
+  animation: rsDropFade 0.18s ease;
+}
+@keyframes rsDropFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.rs-account-wrap:hover .rs-account-dropdown,
+.rs-account-wrap:focus-within .rs-account-dropdown { display: block; }
+
+.rs-account-dropdown__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  background: #f9f9f9;
+  border-bottom: 1px solid #efefef;
+}
+.rs-account-dropdown__avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: #111; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; font-weight: 700; flex-shrink: 0;
+}
+.rs-account-dropdown__name { font-size: 0.8rem; font-weight: 600; color: #111; }
+.rs-account-dropdown__email {
+  font-size: 0.68rem; color: #999;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px;
+}
+.rs-account-dropdown__divider { height: 1px; background: #efefef; }
+.rs-account-dropdown__link {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 16px;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #333;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+.rs-account-dropdown__link:hover { background: #f9f9f9; color: #000; }
+.rs-account-dropdown__link--logout { color: #c0392b; }
+.rs-account-dropdown__link--logout:hover { background: #fff5f5; color: #a93226; }
+.rs-account-dropdown__guest { padding: 20px 16px; display: flex; flex-direction: column; gap: 8px; text-align: center; }
+.rs-account-dropdown__guest p { font-size: 0.78rem; color: #777; letter-spacing: 0.03em; }
+.rs-account-dropdown__signin {
+  display: block; background: #111; color: #fff;
+  text-decoration: none; padding: 9px;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  transition: background 0.2s;
+}
+.rs-account-dropdown__signin:hover { background: #333; }
+.rs-account-dropdown__register {
+  display: block; color: #555; text-decoration: none;
+  font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase;
+  padding: 4px; transition: color 0.2s; border-bottom: 1px solid #ccc; width: fit-content; margin: 0 auto;
+}
+.rs-account-dropdown__register:hover { color: #111; }
+
+@media (max-width: 768px) {
+  .rs-account-dropdown { display: none !important; }
+}
+
+/* ── SEARCH OVERLAY ── */
+.rs-search-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(255,255,255,0.96);
+  z-index: 9999;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 80px;
+}
+.rs-search-overlay.rs-open { display: flex; }
+.rs-search-box {
+  position: relative;
+  width: 90%; max-width: 600px;
+  display: flex; flex-direction: column; gap: 0;
+  max-height: 80vh;
+  overflow: hidden;
+}
+.rs-search-box__title {
+  font-family: 'Times New Roman', Georgia, serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #999;
+  margin-bottom: 16px;
+}
+.rs-search-box__form { display: flex; gap: 0; border-bottom: 1.5px solid #111; }
+.rs-search-box__input {
+  flex: 1; padding: 10px 0;
+  border: none; outline: none;
+  font-family: 'Times New Roman', Georgia, serif;
+  font-size: 1.4rem; color: #111;
+  background: transparent;
+  letter-spacing: 0.02em;
+}
+.rs-search-box__input::placeholder { color: #ccc; }
+.rs-search-box__submit {
+  background: none; border: none; cursor: pointer;
+  color: #555; padding: 10px 8px;
+  display: flex; align-items: center;
+  transition: color 0.2s;
+}
+.rs-search-box__submit:hover { color: #111; }
+.rs-search-box__close {
+  position: absolute; top: -40px; right: 0;
+  background: none; border: none; color: #999;
+  font-size: 1.5rem; cursor: pointer; line-height: 1;
+  transition: color 0.2s; font-family: inherit;
+}
+.rs-search-box__close:hover { color: #111; }
+.rs-search-results {
+  display: none;
+  margin-top: 20px;
+  overflow-y: auto;
+  max-height: calc(80vh - 120px);
+}
+.rs-search-results.rs-visible { display: block; }
+.rs-search-results__loading {
+  display: flex; align-items: center; gap: 10px;
+  padding: 28px 0; color: #aaa; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.rs-search-results__spinner {
+  width: 16px; height: 16px;
+  border: 1.5px solid #e0e0e0;
+  border-top-color: #111;
+  border-radius: 50%;
+  animation: rs-spin 0.7s linear infinite;
+}
+@keyframes rs-spin { to { transform: rotate(360deg); } }
+.rs-search-results__section { padding: 12px 0 6px; }
+.rs-search-results__section-title {
+  font-size: 0.62rem; font-weight: 600; letter-spacing: 0.15em;
+  text-transform: uppercase; color: #bbb; margin-bottom: 6px;
+}
+.rs-search-result-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 0; border-bottom: 1px solid #f0f0f0;
+  text-decoration: none; color: #111;
+  transition: opacity 0.15s;
+}
+.rs-search-result-item:hover { opacity: 0.7; }
+.rs-search-result-item__img {
+  width: 52px; height: 52px; overflow: hidden; flex-shrink: 0;
+  background: #f5f5f5; border: 1px solid #eee;
+  display: flex; align-items: center; justify-content: center;
+}
+.rs-search-result-item__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rs-search-result-item__img-placeholder {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  background: #f5f5f5;
+}
+.rs-search-result-item__info { flex: 1; min-width: 0; }
+.rs-search-result-item__title {
+  font-size: 0.85rem; font-weight: 500; color: #111;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  display: block; letter-spacing: 0.02em;
+}
+.rs-search-result-item__sub {
+  font-size: 0.68rem; color: #aaa; margin-top: 3px;
+  display: flex; align-items: center; gap: 6px;
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.rs-search-result-item__badge {
+  font-size: 0.6rem; font-weight: 600; letter-spacing: 0.08em;
+  padding: 2px 5px; border: 1px solid #e0e0e0; text-transform: uppercase; color: #999;
+}
+.rs-search-results__view-all {
+  display: block; text-align: center;
+  padding: 16px 8px 4px;
+  font-size: 0.68rem; font-weight: 600; color: #555;
+  text-decoration: none; letter-spacing: 0.12em; text-transform: uppercase;
+  border-top: 1px solid #f0f0f0; margin-top: 10px;
+  transition: color 0.2s;
+}
+.rs-search-results__view-all:hover { color: #111; }
+.rs-search-results__empty { text-align: center; padding: 28px 0; font-size: 0.8rem; color: #bbb; letter-spacing: 0.06em; text-transform: uppercase; }
+.rs-search-results__divider { height: 1px; background: #f0f0f0; margin: 4px 0; }
+
+/* ── HAMBURGER (mobile) ── */
+.rs-header__hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: pointer; padding: 4px;
+}
+.rs-header__hamburger span {
+  display: block; width: 22px; height: 1.5px;
+  background: #111; border-radius: 0; transition: all 0.3s;
+}
+.rs-header__hamburger.rs-open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.rs-header__hamburger.rs-open span:nth-child(2) { opacity: 0; }
+.rs-header__hamburger.rs-open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* ── MOBILE NAV ── */
+.rs-mobile-nav {
+  display: none; flex-direction: column;
+  background: #fff; border-top: 1px solid #e8e8e8;
+  padding: 8px 0;
+}
+.rs-mobile-nav.rs-open { display: flex; }
+.rs-mobile-nav__link {
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #555;
+  text-decoration: none;
+  padding: 13px 24px;
+  border-bottom: 1px solid #f5f5f5;
+  transition: color 0.15s;
+}
+.rs-mobile-nav__link:last-child { border-bottom: none; }
+.rs-mobile-nav__link:hover,
+.rs-mobile-nav__link.rs-active { color: #111; }
+
+/* ── CART DRAWER ── */
+.rs-cart-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.3); z-index: 10000;
+  opacity: 0; transition: opacity 0.3s ease;
+}
+.rs-cart-overlay.rs-open { display: block; }
+.rs-cart-overlay.rs-visible { opacity: 1; }
+.rs-cart-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0;
+  width: 400px; max-width: 100vw;
+  background: #fff; z-index: 10001;
+  display: flex; flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: -2px 0 24px rgba(0,0,0,0.08);
+}
+.rs-cart-drawer.rs-open { transform: translateX(0); }
+.rs-cart-drawer__header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 24px; border-bottom: 1px solid #e8e8e8; flex-shrink: 0;
+}
+.rs-cart-drawer__title {
+  font-family: 'Times New Roman', Georgia, serif;
+  font-size: 0.88rem; font-weight: 400; color: #111;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  display: flex; align-items: center; gap: 8px;
+}
+.rs-cart-drawer__title-count {
+  background: #111; color: #fff;
+  font-size: 0.62rem; font-weight: 700;
+  min-width: 18px; height: 18px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; padding: 0 3px;
+  font-family: sans-serif;
+}
+.rs-cart-drawer__close {
+  background: none; border: none; cursor: pointer; color: #888;
+  padding: 4px; display: flex; align-items: center;
+  transition: color 0.2s;
+}
+.rs-cart-drawer__close:hover { color: #111; }
+.rs-cart-drawer__close svg { width: 18px; height: 18px; stroke-width: 1.5; }
+.rs-cart-drawer__body { flex: 1; overflow-y: auto; }
+.rs-cart-drawer__body::-webkit-scrollbar { width: 3px; }
+.rs-cart-drawer__body::-webkit-scrollbar-thumb { background: #e0e0e0; }
+.rs-cart-drawer__loading {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 48px 24px; gap: 14px; color: #aaa;
+  font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+}
+.rs-cart-drawer__spinner {
+  width: 24px; height: 24px; border: 1.5px solid #e8e8e8;
+  border-top-color: #111; border-radius: 50%;
+  animation: rs-spin 0.7s linear infinite;
+}
+.rs-cart-drawer__empty {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 56px 24px; gap: 14px; text-align: center;
+}
+.rs-cart-drawer__empty svg { width: 40px; height: 40px; color: #ccc; stroke-width: 1.2; }
+.rs-cart-drawer__empty p { color: #aaa; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.rs-cart-drawer__empty a {
+  display: inline-block; margin-top: 8px;
+  background: #111; color: #fff; text-decoration: none;
+  padding: 11px 24px; font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; transition: background 0.2s;
+}
+.rs-cart-drawer__empty a:hover { background: #333; }
+.rs-cart-drawer__items { padding: 4px 0; }
+.rs-cart-item {
+  display: flex; gap: 14px; padding: 16px 24px;
+  border-bottom: 1px solid #f5f5f5;
+}
+.rs-cart-item:last-child { border-bottom: none; }
+.rs-cart-item__img {
+  width: 64px; height: 64px; overflow: hidden;
+  flex-shrink: 0; background: #f5f5f5; border: 1px solid #efefef;
+}
+.rs-cart-item__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rs-cart-item__info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.rs-cart-item__title {
+  font-size: 0.8rem; font-weight: 500; color: #111;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  text-decoration: none; letter-spacing: 0.02em;
+}
+.rs-cart-item__title:hover { opacity: 0.7; }
+.rs-cart-item__variant { font-size: 0.7rem; color: #aaa; letter-spacing: 0.03em; }
+.rs-cart-item__price { font-size: 0.8rem; font-weight: 600; color: #111; margin-top: auto; }
+.rs-cart-item__controls {
+  display: flex; flex-direction: column; align-items: flex-end;
+  justify-content: space-between; flex-shrink: 0;
+}
+.rs-cart-item__qty {
+  display: flex; align-items: center; border: 1px solid #e0e0e0;
+}
+.rs-cart-item__qty-btn {
+  background: none; border: none; cursor: pointer;
+  width: 26px; height: 26px; display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; color: #888; transition: background 0.15s, color 0.15s;
+}
+.rs-cart-item__qty-btn:hover { background: #f5f5f5; color: #111; }
+.rs-cart-item__qty-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.rs-cart-item__qty-val {
+  width: 26px; text-align: center; font-size: 0.78rem;
+  font-weight: 500; color: #111; user-select: none;
+}
+.rs-cart-item__remove {
+  background: none; border: none; cursor: pointer; color: #ccc;
+  font-size: 0.65rem; padding: 2px; transition: color 0.2s;
+  display: flex; align-items: center; gap: 3px;
+  letter-spacing: 0.05em; text-transform: uppercase;
+}
+.rs-cart-item__remove:hover { color: #c0392b; }
+.rs-cart-drawer__footer {
+  border-top: 1px solid #e8e8e8; padding: 20px 24px; flex-shrink: 0; background: #fff;
+}
+.rs-cart-drawer__subtotal {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;
+}
+.rs-cart-drawer__subtotal-label {
+  font-size: 0.68rem; color: #999; letter-spacing: 0.12em; text-transform: uppercase;
+}
+.rs-cart-drawer__subtotal-price { font-size: 0.95rem; font-weight: 600; color: #111; }
+.rs-cart-drawer__note {
+  font-size: 0.65rem; color: #bbb; margin-bottom: 16px;
+  text-align: center; letter-spacing: 0.04em;
+}
+.rs-cart-drawer__checkout {
+  display: block; width: 100%;
+  background: #111; color: #fff; text-decoration: none; text-align: center;
+  padding: 14px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+  border: none; cursor: pointer; transition: background 0.2s;
+}
+.rs-cart-drawer__checkout:hover { background: #333; }
+.rs-cart-drawer__view-cart {
+  display: block; width: 100%; text-align: center; margin-top: 10px;
+  color: #aaa; font-size: 0.68rem; text-decoration: none; padding: 6px;
+  letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s;
+}
+.rs-cart-drawer__view-cart:hover { color: #111; }
+
+/* ── RESPONSIVE ── */
+{% comment %} @media (max-width: 900px) {
+  .rs-header__inner {
+    grid-template-columns: 1fr auto;
+    padding: 0 20px;
+  }
+  .rs-header__nav { display: none; }
+  .rs-header__hamburger { display: flex; }
+  .rs-header__icons { gap: 2px; }
+  .rs-cart-drawer { width: 100vw; }
+} {% endcomment %}
+/* ===== MOBILE HEADER FIX (LIKE DESIGN) ===== */
+/* ===== PERFECT MOBILE HEADER (FINAL FIX) ===== */
+/* ===== FINAL PERFECT MOBILE HEADER ===== */
+@media (max-width: 768px) {
+
+  .rs-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    position: relative;
+  }
+
+  /* LEFT: hamburger */
+  .rs-header__logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .rs-header__hamburger {
+    display: flex !important;
+    order: 1;
+  }
+
+  /* CENTER: logo absolute */
+  .rs-header__logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .rs-header__logo-img {
+  height: 20px;
+  }
+
+  /* RIGHT: cart */
+  .rs-header__icons {
+    order: 3;
+    justify-content: flex-end;
+  }
+
+  .rs-header__cart-btn {
+    display: flex !important;
+  }
+
+  /* HIDE extra icons */
+  .rs-header__icons .rs-header__icon-btn,
+  .rs-header__icons .rs-account-wrap {
+    display: none !important;
+  }
+
+  /* HIDE desktop nav */
+  .rs-header__nav {
+    display: none !important;
+  }
+
+  /* MOBILE NAV */
+  .rs-mobile-nav {
+    display: none;
+  }
+
+  .rs-mobile-nav.rs-open {
+    display: flex;
+  }
+
+}
+
+</style>
+
+<header class="rs-header" role="banner" id="rs-main-header">
+  <div class="rs-header__inner">
+
+    <!-- LOGO (left) -->
+    <div class="rs-header__logo-wrap">
+      <button class="rs-header__hamburger" id="rs-hamburger" aria-label="Menu" aria-expanded="false" style="display:none; margin-right:12px;">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="{{ routes.root_url }}" class="rs-header__logo" aria-label="{{ shop.name }}">
+        {% if section.settings.logo != blank %}
+          <img src="{{ section.settings.logo | image_url: width: 200 }}" alt="{{ shop.name }}" class="rs-header__logo-img">
+        {% else %}
+          <div class="rs-header__logo-text">{{ shop.name }}<sup>®</sup></div>
+        {% endif %}
+      </a>
+    </div>
+
+    <!-- NAV (center) -->
+    <nav class="rs-header__nav" aria-label="Main navigation">
+      {% if section.settings.menu != blank %}
+        {% for link in linklists[section.settings.menu].links %}
+          <a href="{{ link.url }}" class="rs-header__nav-link{% if link.active %} rs-active{% endif %}">{{ link.title }}</a>
+        {% endfor %}
+      {% else %}
+        <a href="/" class="rs-header__nav-link rs-active">Home</a>
+        <a href="/pages/why-make-the-shift" class="rs-header__nav-link">Why Make The Shift</a>
+        <a href="/pages/know-your-health" class="rs-header__nav-link">Know Your Health</a>
+        <a href="/pages/free-meal-plan" class="rs-header__nav-link">Free Meal Plan</a>
+        <a href="/pages/free-consultation" class="rs-header__nav-link">Free Consultation</a>
+        <a href="/collections/shift-shop" class="rs-header__nav-link">Shift Shop</a>
+        <a href="/blogs/right-talk" class="rs-header__nav-link">Right Talk</a>
+      {% endif %}
+    </nav>
+
+    <!-- ICONS (right) -->
+    <div class="rs-header__icons">
+
+      <!-- Language/Globe -->
+      <button class="rs-header__icon-btn" aria-label="Language">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="2" y1="12" x2="22" y2="12"/>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+      </button>
+
+      <!-- Search -->
+      <button class="rs-header__icon-btn" id="rs-search-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </button>
+
+      <!-- Account -->
+      <div class="rs-account-wrap">
+        <a href="{{ routes.account_url }}"
+           class="rs-header__icon-btn rs-account-btn rs-header__login-btn"
+           aria-label="Account">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </a>
+        <a href="/account"
+           class="rs-header__user-avatar rs-header__avatar-btn"
+           id="rs-header-avatar"
+           aria-label="My Account">
+          <span id="rs-header-avatar-initial">U</span>
+        </a>
+        <div class="rs-account-dropdown" id="rs-account-dropdown"></div>
+      </div>
+
+      <!-- Cart -->
+      <button class="rs-header__cart-btn" id="rs-cart-open-btn" aria-label="Open cart" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        <span class="rs-header__cart-count" id="rs-cart-count" data-count="{{ cart.item_count }}">{{ cart.item_count }}</span>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- Mobile Nav -->
+  <nav class="rs-mobile-nav" id="rs-mobile-nav" aria-label="Mobile navigation">
+    {% if section.settings.menu != blank %}
+      {% for link in linklists[section.settings.menu].links %}
+        <a href="{{ link.url }}" class="rs-mobile-nav__link{% if link.active %} rs-active{% endif %}">{{ link.title }}</a>
+      {% endfor %}
+    {% else %}
+      <a href="/" class="rs-mobile-nav__link">Home</a>
+      <a href="/pages/why-make-the-shift" class="rs-mobile-nav__link">Why Make The Shift</a>
+      <a href="/pages/know-your-health" class="rs-mobile-nav__link">Know Your Health</a>
+      <a href="/pages/free-meal-plan" class="rs-mobile-nav__link">Free Meal Plan</a>
+      <a href="/pages/free-consultation" class="rs-mobile-nav__link">Free Consultation</a>
+      <a href="/collections/shift-shop" class="rs-mobile-nav__link">Shift Shop</a>
+      <a href="/blogs/right-talk" class="rs-mobile-nav__link">Right Talk</a>
+    {% endif %}
+  </nav>
+</header>
+
+<!-- Search Overlay -->
+<div class="rs-search-overlay" id="rs-search-overlay" role="dialog" aria-modal="true">
+  <div class="rs-search-box">
+    <button class="rs-search-box__close" id="rs-search-close">✕</button>
+    <p class="rs-search-box__title">Search</p>
+    <form class="rs-search-box__form" action="{{ routes.search_url }}" method="get" id="rs-search-form">
+      <input type="search" name="q" class="rs-search-box__input" placeholder="What are you looking for?" id="rs-search-input" autocomplete="off">
+      <input type="hidden" name="type" value="product,article,page">
+      <button type="submit" class="rs-search-box__submit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </button>
+    </form>
+    <div class="rs-search-results" id="rs-search-results" role="listbox" aria-label="Search results"></div>
+  </div>
+</div>
+
+<!-- Cart Drawer -->
+<div class="rs-cart-overlay" id="rs-cart-overlay" aria-hidden="true"></div>
+<div class="rs-cart-drawer" id="rs-cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping cart">
+  <div class="rs-cart-drawer__header">
+    <div class="rs-cart-drawer__title">
+      Your Bag
+      <span class="rs-cart-drawer__title-count" id="rs-drawer-count">0</span>
+    </div>
+    <button class="rs-cart-drawer__close" id="rs-cart-close-btn" aria-label="Close cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+  <div class="rs-cart-drawer__body" id="rs-cart-body">
+    <div class="rs-cart-drawer__loading" id="rs-cart-loading">
+      <div class="rs-cart-drawer__spinner"></div>
+      <span>Loading…</span>
+    </div>
+  </div>
+  <div class="rs-cart-drawer__footer" id="rs-cart-footer" style="display:none;">
+    <div class="rs-cart-drawer__subtotal">
+      <span class="rs-cart-drawer__subtotal-label">Subtotal</span>
+      <span class="rs-cart-drawer__subtotal-price" id="rs-cart-subtotal">₹0</span>
+    </div>
+    <p class="rs-cart-drawer__note">Shipping & taxes calculated at checkout</p>
+    <a href="/checkout" class="rs-cart-drawer__checkout" id="rs-checkout-btn">Proceed to Checkout</a>
+    <a href="{{ routes.cart_url }}" class="rs-cart-drawer__view-cart">View full cart</a>
+  </div>
+</div>
+
+<!-- Firebase Auth -->
+<script type="module">
+  import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, onAuthStateChanged }     from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, doc, getDoc }       from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const FIREBASE_CONFIG = {
+    apiKey: "AIzaSyA-kUPK37duIL2OAE1uojfauxPV7HryTg4",
+    authDomain: "right-shift-health.firebaseapp.com",
+    projectId: "right-shift-health",
+    storageBucket: "right-shift-health.firebasestorage.app",
+    messagingSenderId: "13670469414",
+    appId: "1:13670469414:web:f0949b066b363de928fbe7"
+  };
+
+  const app  = getApps().length ? getApp() : initializeApp(FIREBASE_CONFIG);
+  const auth = getAuth(app);
+  const db   = getFirestore(app);
+
+  const headerEl   = document.getElementById('rs-main-header');
+  const avatarEl   = document.getElementById('rs-header-avatar');
+  const dropdownEl = document.getElementById('rs-account-dropdown');
+
+  function renderGuestDropdown() {
+    dropdownEl.innerHTML = `
+      <div class="rs-account-dropdown__guest">
+        <p>Sign in to your account</p>
+        <a href="/account/login" class="rs-account-dropdown__signin">Sign In</a>
+        <a href="/account/register" class="rs-account-dropdown__register">Create Account</a>
+      </div>`;
+  }
+
+  function renderUserDropdown(name, email, initial) {
+    dropdownEl.innerHTML = `
+      <div class="rs-account-dropdown__header">
+        <div class="rs-account-dropdown__avatar">${initial}</div>
+        <div>
+          <div class="rs-account-dropdown__name">${name || email || 'User'}</div>
+          <div class="rs-account-dropdown__email">${email || ''}</div>
+        </div>
+      </div>
+      <div class="rs-account-dropdown__divider"></div>
+      <a href="/account" class="rs-account-dropdown__link">My Account</a>
+      <a href="/account/orders" class="rs-account-dropdown__link">My Orders</a>
+      <a href="/pages/wishlist" class="rs-account-dropdown__link">My Wishlist</a>
+      <div class="rs-account-dropdown__divider"></div>
+      <a href="#" id="rs-firebase-logout" class="rs-account-dropdown__link rs-account-dropdown__link--logout">Logout</a>`;
+    document.getElementById('rs-firebase-logout').addEventListener('click', async (e) => {
+      e.preventDefault();
+      try { await auth.signOut(); } catch(err) {}
+    });
+  }
+
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+      headerEl.classList.remove('rs-header--logged-in');
+      avatarEl.innerHTML = '<span id="rs-header-avatar-initial">U</span>';
+      renderGuestDropdown();
+      return;
+    }
+    headerEl.classList.add('rs-header--logged-in');
+    const photoURL = user.photoURL || '';
+    const name     = user.displayName || '';
+    const email    = user.email || user.phoneNumber || '';
+    const initial  = name ? name[0].toUpperCase() : email ? email[0].toUpperCase() : 'U';
+    avatarEl.innerHTML = photoURL ? `<img src="${photoURL}" alt="Profile">` : `<span>${initial}</span>`;
+    renderUserDropdown(name, email, initial);
+    try {
+      const snap = await getDoc(doc(db, 'users', user.uid));
+      if (snap.exists()) {
+        const data = snap.data();
+        const fsName    = (data.firstName ? data.firstName + ' ' + (data.lastName || '') : name).trim();
+        const fsInitial = data.firstName ? data.firstName[0].toUpperCase() : initial;
+        avatarEl.innerHTML = data.photoURL ? `<img src="${data.photoURL}" alt="Profile">` : `<span>${fsInitial}</span>`;
+        renderUserDropdown(fsName, email, fsInitial);
+      }
+    } catch(e) {}
+  });
+</script>
+
+<!-- Header JS -->
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+
+  /* Scroll shadow */
+  window.addEventListener('scroll', () => {
+    document.getElementById('rs-main-header').classList.toggle('scrolled', window.scrollY > 10);
+  });
+
+  /* Search */
+  const overlay      = $('rs-search-overlay');
+  const closeBtn     = $('rs-search-close');
+  const input        = $('rs-search-input');
+  const resultsPanel = $('rs-search-results');
+  let searchTimer = null, lastQuery = '';
+
+  function openSearch() { overlay.classList.add('rs-open'); document.body.style.overflow = 'hidden'; setTimeout(() => input.focus(), 100); }
+  function closeSearch() {
+    overlay.classList.remove('rs-open'); document.body.style.overflow = '';
+    resultsPanel.classList.remove('rs-visible'); resultsPanel.innerHTML = ''; input.value = ''; lastQuery = '';
+  }
+  $('rs-search-btn') && $('rs-search-btn').addEventListener('click', openSearch);
+  closeBtn && closeBtn.addEventListener('click', closeSearch);
+  overlay  && overlay.addEventListener('click', e => { if (e.target === overlay) closeSearch(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSearch(); closeCartDrawer(); } });
+
+  input && input.addEventListener('input', function () {
+    const q = this.value.trim();
+    if (q === lastQuery) return;
+    lastQuery = q;
+    clearTimeout(searchTimer);
+    if (q.length < 2) { resultsPanel.classList.remove('rs-visible'); resultsPanel.innerHTML = ''; return; }
+    resultsPanel.classList.add('rs-visible');
+    resultsPanel.innerHTML = '<div class="rs-search-results__loading"><div class="rs-search-results__spinner"></div>Searching…</div>';
+    searchTimer = setTimeout(() => doSearch(q), 350);
+  });
+
+  function doSearch(q) {
+    fetch('/search/suggest.json?q=' + encodeURIComponent(q) + '&resources[type]=product,article,page&resources[limit]=5&resources[options][fields]=title,body,product_type,tag')
+      .then(r => r.json())
+      .then(data => renderResults(data, q))
+      .catch(() => { resultsPanel.innerHTML = '<div class="rs-search-results__empty">Something went wrong.</div>'; });
+  }
+
+  function placeholderSVG() {
+    return '<div class="rs-search-result-item__img-placeholder"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>';
+  }
+
+  function buildItem(item, type) {
+    let img = '', sub = '';
+    const url = item.url || '#';
+    const badge = `<span class="rs-search-result-item__badge">${type === 'product' ? 'Product' : type === 'article' ? 'Blog' : 'Page'}</span>`;
+    if (type === 'product') {
+      const s = item.featured_image?.url || item.image || '';
+      img = s ? '<img src="' + s + '" alt="' + escH(item.title) + '" loading="lazy">' : placeholderSVG();
+      sub = badge + (item.product_type ? '<span>' + escH(item.product_type) + '</span>' : '');
+    } else if (type === 'article') {
+      const s = item.image?.url || item.image || '';
+      img = s ? '<img src="' + s + '" alt="' + escH(item.title) + '" loading="lazy">' : placeholderSVG();
+      sub = badge + (item.published_at ? '<span>' + new Date(item.published_at).toLocaleDateString('en-IN', {day:'numeric',month:'short',year:'numeric'}) + '</span>' : '');
+    } else { img = placeholderSVG(); sub = badge; }
+    return '<a href="' + url + '" class="rs-search-result-item" role="option">' +
+      '<div class="rs-search-result-item__img">' + img + '</div>' +
+      '<div class="rs-search-result-item__info"><span class="rs-search-result-item__title">' + escH(item.title) + '</span>' +
+      '<div class="rs-search-result-item__sub">' + sub + '</div></div></a>';
+  }
+
+  function renderResults(data, q) {
+    const r = data.resources?.results || {};
+    const products = r.products || [], articles = r.articles || [], pages = r.pages || [];
+    const total = products.length + articles.length + pages.length;
+    if (total === 0) {
+      resultsPanel.innerHTML = '<div class="rs-search-results__empty">No results for "' + escH(q) + '"</div>' +
+        '<a href="/search?q=' + encodeURIComponent(q) + '" class="rs-search-results__view-all">Search everything →</a>';
+      return;
+    }
+    let html = '';
+    if (products.length) { html += '<div class="rs-search-results__section"><div class="rs-search-results__section-title">Products</div>'; products.forEach(p => { html += buildItem(p, 'product'); }); html += '</div>'; }
+    if (articles.length) { if (products.length) html += '<div class="rs-search-results__divider"></div>'; html += '<div class="rs-search-results__section"><div class="rs-search-results__section-title">Blog Posts</div>'; articles.forEach(a => { html += buildItem(a, 'article'); }); html += '</div>'; }
+    if (pages.length) { if (products.length || articles.length) html += '<div class="rs-search-results__divider"></div>'; html += '<div class="rs-search-results__section"><div class="rs-search-results__section-title">Pages</div>'; pages.forEach(p => { html += buildItem(p, 'page'); }); html += '</div>'; }
+    html += '<a href="/search?q=' + encodeURIComponent(q) + '&type=product,article,page" class="rs-search-results__view-all">View all results →</a>';
+    resultsPanel.innerHTML = html;
+  }
+
+  /* Hamburger */
+  const hamburger = $('rs-hamburger');
+  const mobileNav = $('rs-mobile-nav');
+  if (hamburger && mobileNav) {
+    hamburger.addEventListener('click', () => {
+      const open = mobileNav.classList.toggle('rs-open');
+      hamburger.classList.toggle('rs-open', open);
+      hamburger.setAttribute('aria-expanded', open);
+    });
+    mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mobileNav.classList.remove('rs-open'); hamburger.classList.remove('rs-open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }));
+  }
+
+  /* Show hamburger on mobile */
+  function checkMobile() {
+    if (hamburger) hamburger.style.display = window.innerWidth <= 900 ? 'flex' : 'none';
+  }
+  checkMobile();
+  window.addEventListener('resize', checkMobile);
+
+  /* Cart badge */
+  function rsUpdateCartCount(count) {
+    const badge = $('rs-cart-count'), drawerCount = $('rs-drawer-count');
+    if (!badge) return;
+    const prev = parseInt(badge.getAttribute('data-count') || '0', 10);
+    badge.setAttribute('data-count', count);
+    badge.textContent   = count > 99 ? '99+' : count;
+    badge.style.display = count === 0 ? 'none' : 'flex';
+    if (drawerCount) drawerCount.textContent = count > 99 ? '99+' : count;
+    if (count > prev) { badge.classList.remove('rs-bump'); void badge.offsetWidth; badge.classList.add('rs-bump'); badge.addEventListener('animationend', () => badge.classList.remove('rs-bump'), { once: true }); }
+  }
+
+  /* Cart drawer */
+  const cartDrawer  = $('rs-cart-drawer');
+  const cartOverlay = $('rs-cart-overlay');
+  const cartBody    = $('rs-cart-body');
+  const cartFooter  = $('rs-cart-footer');
+  const cartLoading = $('rs-cart-loading');
+  let drawerOpen = false;
+
+  function formatMoney(cents) { return '₹' + (cents / 100).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+
+  function openCartDrawer() {
+    drawerOpen = true; cartOverlay.classList.add('rs-open'); cartDrawer.classList.add('rs-open');
+    document.body.style.overflow = 'hidden'; cartOverlay.setAttribute('aria-hidden', 'false');
+    requestAnimationFrame(() => cartOverlay.classList.add('rs-visible'));
+    loadCart();
+  }
+  function closeCartDrawer() {
+    drawerOpen = false; cartOverlay.classList.remove('rs-visible'); cartDrawer.classList.remove('rs-open');
+    document.body.style.overflow = ''; cartOverlay.setAttribute('aria-hidden', 'true');
+    setTimeout(() => cartOverlay.classList.remove('rs-open'), 300);
+  }
+
+  $('rs-cart-open-btn') && $('rs-cart-open-btn').addEventListener('click', openCartDrawer);
+  $('rs-cart-close-btn') && $('rs-cart-close-btn').addEventListener('click', closeCartDrawer);
+  cartOverlay && cartOverlay.addEventListener('click', closeCartDrawer);
+
+  function renderCart(cart) {
+    rsUpdateCartCount(cart.item_count);
+    if (cart.item_count === 0) {
+      cartLoading.style.display = 'none'; cartFooter.style.display = 'none';
+      cartBody.innerHTML = `<div class="rs-cart-drawer__empty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        <p>Your bag is empty</p>
+        <a href="/collections">Start Shopping</a>
+      </div>`;
+      return;
+    }
+    let html = '<div class="rs-cart-drawer__items">';
+    cart.items.forEach(item => {
+      const imgSrc = item.image ? item.image.replace(/(\.\w+)$/, '_120x120$1') : '';
+      const vt = item.variant_title && item.variant_title !== 'Default Title' ? item.variant_title : '';
+      html += `<div class="rs-cart-item" data-key="${item.key}">
+        <div class="rs-cart-item__img">${imgSrc ? `<img src="${imgSrc}" alt="${item.product_title}" loading="lazy">` : ''}</div>
+        <div class="rs-cart-item__info">
+          <a href="${item.url}" class="rs-cart-item__title">${item.product_title}</a>
+          ${vt ? `<span class="rs-cart-item__variant">${vt}</span>` : ''}
+          <span class="rs-cart-item__price">${formatMoney(item.final_line_price)}</span>
+        </div>
+        <div class="rs-cart-item__controls">
+          <div class="rs-cart-item__qty">
+            <button class="rs-cart-item__qty-btn" data-action="decrease" data-key="${item.key}" ${item.quantity <= 1 ? 'disabled' : ''}>−</button>
+            <span class="rs-cart-item__qty-val">${item.quantity}</span>
+            <button class="rs-cart-item__qty-btn" data-action="increase" data-key="${item.key}">+</button>
+          </div>
+          <button class="rs-cart-item__remove" data-key="${item.key}">Remove</button>
+        </div>
+      </div>`;
+    });
+    html += '</div>';
+    cartLoading.style.display = 'none'; cartBody.innerHTML = html; cartFooter.style.display = 'block';
+    $('rs-cart-subtotal').textContent = formatMoney(cart.total_price);
+    cartBody.querySelectorAll('.rs-cart-item__qty-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.key, action = btn.dataset.action;
+        const item = cartBody.querySelector(`.rs-cart-item[data-key="${key}"]`);
+        const qty = parseInt(item.querySelector('.rs-cart-item__qty-val').textContent, 10);
+        const newQty = action === 'increase' ? qty + 1 : qty - 1;
+        if (newQty < 1) return;
+        updateCartItem(key, newQty);
+      });
+    });
+    cartBody.querySelectorAll('.rs-cart-item__remove').forEach(btn => { btn.addEventListener('click', () => updateCartItem(btn.dataset.key, 0)); });
+  }
+
+  function loadCart() {
+    if (cartLoading) { cartLoading.style.display = 'flex'; }
+    cartBody.innerHTML = ''; cartBody.appendChild(cartLoading); cartLoading.style.display = 'flex';
+    cartFooter.style.display = 'none';
+    fetch('/cart.js').then(r => r.json()).then(data => renderCart(data))
+      .catch(() => { cartLoading.style.display = 'none'; cartBody.innerHTML = '<div class="rs-cart-drawer__empty"><p>Could not load cart.</p></div>'; });
+  }
+
+  function updateCartItem(key, quantity) {
+    fetch('/cart/change.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: key, quantity }) })
+      .then(r => r.json()).then(data => renderCart(data)).catch(() => loadCart());
+  }
+
+  fetch('/cart.js').then(r => r.json()).then(d => rsUpdateCartCount(d.item_count || 0)).catch(() => {});
+  ['cart:update', 'cart:updated', 'cart:refresh'].forEach(evtName => {
+  document.addEventListener(evtName, e => {
+    const count = e.detail?.itemCount ?? e.detail?.data?.itemCount ?? null;
+    if (count !== null) rsUpdateCartCount(count);
+    else fetch('/cart.js').then(r => r.json()).then(d => rsUpdateCartCount(d.item_count || 0)).catch(() => {});
+    if (drawerOpen) loadCart();
+  });
+});
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') fetch('/cart.js').then(r => r.json()).then(d => rsUpdateCartCount(d.item_count || 0)).catch(() => {});
+  });
+
+  function escH(s) {
+    if (!s) return '';
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "RS - Header",
+  "settings": [
+    { "type": "header", "content": "Logo" },
+    { "type": "image_picker", "id": "logo", "label": "Logo Image (blank = text logo)" },
+    { "type": "header", "content": "Navigation" },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation Menu",
+      "default": "main-menu"
+    }
+  ],
+  "presets": [{ "name": "RS - Header" }]
+}
+{% endschema %}

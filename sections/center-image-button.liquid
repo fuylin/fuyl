@@ -1,0 +1,142 @@
+<style>
+.section-{{ section.id }} {
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.section-{{ section.id }} .heading {
+  font-size: {{ section.settings.heading_size }}px;
+  font-weight: {{ section.settings.heading_weight }};
+  color: {{ section.settings.heading_color }};
+  margin-bottom: 25px;
+}
+
+.section-{{ section.id }} .image {
+  position: relative;
+  width: 100%;
+  margin: auto;
+}
+
+.section-{{ section.id }} .image img {
+  width: 100%;
+  display: block;
+}
+
+.section-{{ section.id }} .btn {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 14px 30px;
+  background: {{ section.settings.button_bg }};
+  color: {{ section.settings.button_text_color }};
+  border-radius: 8px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media(max-width:768px){
+  .section-{{ section.id }} .heading {
+    font-size: 25px;
+  }
+  .section-{{ section.id }} {
+    padding: 40px 20px;
+  }
+}
+</style>
+
+<div class="section-{{ section.id }}">
+
+  <!-- HEADING -->
+  {% if section.settings.heading != blank %}
+  <div class="heading">
+    {{ section.settings.heading }}
+  </div>
+  {% endif %}
+
+  <!-- IMAGE + BUTTON OVERLAY -->
+  <div class="image">
+    {% if section.settings.image != blank %}
+      <img src="{{ section.settings.image | image_url }}" alt="">
+    {% endif %}
+
+    {% if section.settings.button_text != blank %}
+      <a href="{{ section.settings.button_link }}" class="btn">
+        {{ section.settings.button_text }}
+      </a>
+    {% endif %}
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Center Image + Button",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading Size",
+      "min": 18,
+      "max": 60,
+      "default": 32
+    },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Heading Weight",
+      "options": [
+        { "value": "400", "label": "Normal" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Button Background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Center Image + Button"
+    }
+  ]
+}
+{% endschema %}

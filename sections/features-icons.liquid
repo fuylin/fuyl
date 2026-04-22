@@ -1,0 +1,138 @@
+<style>
+.section-{{ section.id }} {
+  padding: 50px 20px;
+  background: {{ section.settings.bg_color }};
+}
+
+.section-{{ section.id }} .features {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  max-width: 1200px;
+  margin: auto;
+  text-align: center;
+}
+
+.section-{{ section.id }} .feature-item {
+  flex: 1;
+}
+
+.section-{{ section.id }} .feature-item img {
+  width: 50px;
+  height: 50px;
+  margin: 0 auto 15px; /* center + thoda spacing */
+  display: block;
+}
+.section-{{ section.id }} .feature-title {
+  font-size: {{ section.settings.heading_size }}px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.section-{{ section.id }} .feature-text {
+  font-size: {{ section.settings.text_size }}px;
+  color: #444;
+}
+
+/* Mobile */
+@media(max-width:768px){
+  .section-{{ section.id }} .features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .section-{{ section.id }} .feature-item {
+    width: 48%; /* 2 items per row */
+  }
+}
+</style>
+
+<div class="section-{{ section.id }}">
+  <div class="features">
+
+    {% for block in section.blocks %}
+      <div class="feature-item">
+
+        {% if block.settings.icon != blank %}
+          <img src="{{ block.settings.icon | image_url }}" alt="">
+        {% endif %}
+
+        <div class="feature-title">
+          {{ block.settings.title }}
+        </div>
+
+        <div class="feature-text">
+          {{ block.settings.text }}
+        </div>
+
+      </div>
+    {% endfor %}
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Features Icons",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#f5eaea"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading Size",
+      "min": 12,
+      "max": 24,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "label": "Text Size",
+      "min": 10,
+      "max": 18,
+      "default": 14
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Features Icons",
+      "blocks": [
+        { "type": "feature" },
+        { "type": "feature" },
+        { "type": "feature" },
+        { "type": "feature" },
+        { "type": "feature" }
+      ]
+    }
+  ]
+}
+{% endschema %}

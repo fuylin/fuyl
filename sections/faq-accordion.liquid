@@ -1,0 +1,110 @@
+<style>
+.faq-wrapper {
+  max-width: 800px;
+  margin: 40px auto;
+}
+
+.faq-item {
+  border: 2px solid #000;
+  margin-bottom: 16px;
+  background: #eee;
+  cursor: pointer;
+  position: relative;
+}
+
+.faq-question {
+  padding: 18px;
+  font-size: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.faq-icon {
+  font-size: 22px;
+  transition: transform 0.3s ease;
+}
+
+.faq-answer {
+  display: none;
+  padding: 18px;
+  background: #fff;
+  border-top: 1px solid #ccc;
+}
+
+.faq-item.active .faq-answer {
+  display: block;
+}
+
+.faq-item.active .faq-icon {
+  transform: rotate(45deg);
+}
+
+@media(max-width:768px){
+ #shopify-section-template--18958520057940__faq_accordion_KA4dwa{
+  padding:30px 20px;
+}
+.faq-wrapper {
+  margin: 10px auto;
+}
+.faq-question {
+  padding: 5px;
+}
+.faq-answer {
+  padding: 8px;
+}
+}
+</style>
+
+<div class="faq-wrapper">
+  {% for block in section.blocks %}
+    <div class="faq-item">
+      <div class="faq-question">
+        {{ block.settings.question }}
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        {{ block.settings.answer }}
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<script>
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.addEventListener('click', () => {
+    item.classList.toggle('active');
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "FAQ Accordion",
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Your question here"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer",
+          "default": "Your answer here"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ Accordion"
+    }
+  ]
+}
+{% endschema %}

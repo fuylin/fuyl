@@ -1,0 +1,155 @@
+<section class="feature-slider">
+  <div class="container">
+
+    <div class="feature-wrapper">
+      {% for block in section.blocks %}
+        <div class="feature-item">
+          <h3>{{ block.settings.heading }}</h3>
+          <p>{{ block.settings.text }}</p>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- DOTS (mobile only) -->
+    <div class="feature-dots">
+      {% for block in section.blocks %}
+        <span class="dot {% if forloop.first %}active{% endif %}" data-index="{{ forloop.index0 }}"></span>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+<style>
+.feature-slider {
+  padding: 100px 40px;
+  text-align: center;
+  {% comment %} background: #f8f8f5; {% endcomment %}
+}
+
+/* DESKTOP GRID */
+.feature-wrapper {
+  display: flex;
+  justify-content: space-between;
+  gap: 100px;
+}
+
+.feature-item {
+  flex: 1;
+}
+
+.feature-item h3 {
+  font-size: 16.5px;
+  margin-bottom: 10px;
+  color: #404c3c;
+}
+
+.feature-item p {
+  color: #404c3c;
+  font-size:14.4px;
+  line-height: 1.6;
+}
+
+/* DOTS */
+.feature-dots {
+  display: none;
+  margin-top: 25px;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid #404c3c;
+  display: inline-block;
+  margin: 0 5px;
+  cursor: pointer;
+}
+
+.dot.active {
+  background: #404c3c;
+}
+
+/* MOBILE SLIDER */
+@media (max-width: 768px) {
+
+  /* OUTER WRAPPER (clip area) */
+  .container {
+    overflow: hidden;
+  }
+
+  .feature-wrapper {
+    display: flex;
+    transition: transform 0.3s ease;
+    gap:0px;
+  }
+
+  .feature-item {
+    min-width: 100%;
+    flex-shrink: 0;
+  }
+
+  .feature-dots {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+  }
+
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const section = document.querySelector(".feature-slider");
+  if (!section) return;
+
+  const wrapper = section.querySelector(".feature-wrapper");
+  const dots = section.querySelectorAll(".dot");
+
+  let currentIndex = 0;
+
+  function updateSlider(index) {
+    wrapper.style.transform = `translateX(-${index * 100}%)`;
+
+    dots.forEach(dot => dot.classList.remove("active"));
+    if (dots[index]) dots[index].classList.add("active");
+  }
+
+  dots.forEach(dot => {
+    dot.addEventListener("click", function () {
+      currentIndex = parseInt(this.dataset.index);
+      updateSlider(currentIndex);
+    });
+  });
+
+  /* 🔥 THIS FIXES INITIAL LOAD */
+  updateSlider(0);
+
+});
+</script>
+
+{% schema %}
+{
+  "name": "Feature Slider",
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Feature Slider"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,224 @@
+{% assign custom_id = section.id | replace: '_', '' | downcase %}
+
+<style>
+.section-{{ custom_id }} {
+  background: #f6eeee;
+  padding: 60px 20px;
+}
+
+.container-{{ custom_id }} {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.heading-{{ custom_id }} {
+  text-align: center;
+  font-size: 30px;
+  font-weight: 600;
+  margin-bottom: 40px;
+}
+
+/* GRID */
+.grid-{{ custom_id }} {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 25px;
+}
+
+/* CARD */
+.card-{{ custom_id }} {
+  background: #fff;
+  padding: 20px;
+  text-align: center;
+  border-radius: 6px;
+  transition: 0.3s;
+  position: relative;
+}
+.card-{{ custom_id }}:hover {
+  transform: translateY(-6px);
+}
+
+/* FULL CARD LINK */
+.card-link-{{ custom_id }} {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* IMAGE */
+.image-box-{{ custom_id }} {
+  padding: 20px;
+}
+.image-box-{{ custom_id }} img {
+  width: 100%;
+}
+
+/* TEXT */
+.title-{{ custom_id }} {
+  font-size: 16px;
+  margin-top: 12px;
+}
+
+.subtitle-{{ custom_id }} {
+  font-size: 13px;
+  color: #666;
+  margin: 6px 0;
+}
+
+.rating-{{ custom_id }} {
+  font-size: 14px;
+}
+
+/* BUTTON */
+.btn-{{ custom_id }} {
+  margin-top: 12px;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #000;
+  background: #fff;
+  cursor: pointer;
+  position: relative;
+  z-index: 2; /* IMPORTANT */
+}
+.btn-{{ custom_id }}:hover {
+  background: #000;
+  color: #fff;
+}
+
+@media(max-width:768px){
+  .grid-{{ custom_id }} {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+</style>
+
+<div class="section-{{ custom_id }}">
+  <div class="container-{{ custom_id }}">
+
+    <h2 class="heading-{{ custom_id }}">{{ section.settings.heading }}</h2>
+
+    <div class="grid-{{ custom_id }}">
+      {% for product in collections[section.settings.collection].products limit:5 %}
+
+      <div class="card-{{ custom_id }}">
+
+        <!-- FULL CARD CLICK -->
+        <a href="{{ product.url }}" class="card-link-{{ custom_id }}"></a>
+
+        <div class="image-box-{{ custom_id }}">
+          <img src="{{ product.featured_image | image_url: width: 500 }}">
+        </div>
+
+        <div class="title-{{ custom_id }}">
+          {{ product.title }}
+        </div>
+
+        <div class="rating-{{ custom_id }}">
+          ★★★★★ {{ product.metafields.reviews.rating_count | default: '100+' }} reviews
+        </div>
+
+        <div class="subtitle-{{ custom_id }}">
+          {{ product.description | strip_html | truncate: 40 }}
+        </div>
+
+        {% if product.available %}
+        <button 
+          class="btn-{{ custom_id }} add-to-cart"
+          data-id="{{ product.variants.first.id }}">
+          Add to Cart
+        </button>
+        {% else %}
+        <button class="btn-{{ custom_id }}" disabled>Sold Out</button>
+        {% endif %}
+
+      </div>
+
+      {% endfor %}
+    </div>
+
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.add-to-cart').forEach(btn => {
+  btn.addEventListener('click', function(e) {
+    e.stopPropagation();
+    e.preventDefault();
+    
+    let id = this.dataset.id;
+    let button = this;
+    button.innerText = "Adding...";
+    button.disabled = true;
+    
+    fetch('/cart/add.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: id, quantity: 1 })
+    })
+    .then(res => res.json())
+    .then(data => {
+      button.innerText = "Added ✓";
+      
+      // 🔥 CART COUNT UPDATE - pehle wale ki tarah
+      fetch('/cart.js')
+        .then(res => res.json())
+        .then(cart => {
+          const count = cart.item_count;
+          
+          // Multiple selectors cover karo (theme ke hisaab se)
+          document.querySelectorAll(
+            '.cart-bubble__text-count, [data-testid="cart-bubble"], .cart-count, #CartCount, [data-cart-count]'
+          ).forEach(el => {
+            el.textContent = count > 99 ? '99+' : count;
+            el.classList.remove('hidden');
+          });
+
+          // Cart bubble visible karo
+          const bubble = document.querySelector('.cart-bubble');
+          if (bubble) bubble.classList.remove('visually-hidden');
+
+          // Custom events fire karo (pehle wale jaisa)
+          document.dispatchEvent(new CustomEvent('cart:update', {
+            bubbles: true,
+            detail: { data: { itemCount: count, source: 'product-form-component', sections: data.sections || {} } }
+          }));
+          document.dispatchEvent(new CustomEvent('cart:refresh', { bubbles: true }));
+          window.dispatchEvent(new CustomEvent('cart:refresh', { bubbles: true }));
+        });
+
+      setTimeout(() => {
+        button.innerText = "Add to Cart";
+        button.disabled = false;
+      }, 1500);
+    })
+    .catch(() => {
+      button.innerText = "Add to Cart";
+      button.disabled = false;
+    });
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "Feel Product Grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "We also recommend"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Select Collection"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Feel Product Grid"
+    }
+  ]
+}
+{% endschema %}

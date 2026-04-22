@@ -1,0 +1,178 @@
+<section class="custom-slider">
+  <div class="slider-wrapper">
+
+    <!-- LEFT ARROW -->
+    <button class="arrow left" onclick="prevSlide()">&#8592;</button>
+
+    <!-- SLIDES -->
+    <div class="slider-track">
+
+      {% for block in section.blocks %}
+        <div class="slide {% if forloop.first %}active{% endif %}" data-index="{{ forloop.index0 }}">
+
+          <img src="{{ block.settings.image | image_url: width: 1000 }}">
+
+          <!-- BUTTON (ONLY ACTIVE) -->
+          <a href="{{ block.settings.link }}" class="slide-btn">
+            {{ block.settings.button_text }}
+          </a>
+
+        </div>
+      {% endfor %}
+
+    </div>
+
+    <!-- RIGHT ARROW -->
+    <button class="arrow right" onclick="nextSlide()">&#8594;</button>
+
+  </div>
+</section>
+
+<style>
+.custom-slider {
+  padding: 80px 0;
+  background: #f8f8f5;
+  overflow: hidden;
+}
+
+/* WRAPPER */
+.slider-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* TRACK */
+.slider-track {
+  display: flex;
+  gap: 40px;
+  transition: transform 0.4s ease;
+}
+
+/* SLIDE */
+.slide {
+  position: relative;
+  flex: 0 0 60%;
+  opacity: 0.4;
+  transform: scale(0.9);
+  transition: 0.4s;
+}
+
+.slide img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+/* ACTIVE CENTER */
+.slide.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* BUTTON */
+.slide-btn {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  padding: 10px 20px;
+  font-size: 12px;
+  text-decoration: none;
+  display: none;
+}
+
+/* SHOW ONLY ACTIVE */
+.slide.active .slide-btn {
+  display: block;
+}
+
+/* ARROWS */
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.arrow.left {
+  left: 10%;
+}
+
+.arrow.right {
+  right: 10%;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .slide {
+    flex: 0 0 80%;
+  }
+
+  .arrow.left {
+    left: 5%;
+  }
+
+  .arrow.right {
+    right: 5%;
+  }
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  let currentIndex = 0;
+  const slides = document.querySelectorAll(".slide");
+  const track = document.querySelector(".slider-track");
+
+  function updateSlide(index) {
+    slides.forEach(slide => slide.classList.remove("active"));
+
+    slides[index].classList.add("active");
+
+    const offset = index * (slides[0].offsetWidth + 40);
+    track.style.transform = `translateX(-${offset - 200}px)`;
+  }
+
+  window.nextSlide = function () {
+    currentIndex = (currentIndex + 1) % slides.length;
+    updateSlide(currentIndex);
+  };
+
+  window.prevSlide = function () {
+    currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+    updateSlide(currentIndex);
+  };
+
+  updateSlide(0);
+
+});
+</script>
+
+{% schema %}
+{
+  "name": "Image Carousel",
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "button_text", "label": "Button Text" },
+        { "type": "url", "id": "link", "label": "Button Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image Carousel"
+    }
+  ]
+}
+{% endschema %}
